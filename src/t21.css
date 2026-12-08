@@ -1,0 +1,24 @@
+/* 21 medidores e contas */
+.s21-tit{position:absolute;left:80px;top:108px;width:1440px}
+.s21 .lead{max-width:640px;font-size:17px}
+.s21 h2{font-size:52px;margin-bottom:12px}
+.s21-gauges{position:absolute;left:80px;top:330px;width:620px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.s21-g{text-align:center}
+.s21-g svg{width:100%;height:auto;display:block}
+.s21-g .fundo{fill:none;stroke:rgba(255,255,255,.1);stroke-width:22;stroke-linecap:round}
+.s21-g .val{fill:none;stroke:var(--vm-3);stroke-width:22;stroke-linecap:round;stroke-dasharray:346;stroke-dashoffset:346;transition:stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1) .8s}
+.tela.ativa .s21-g .val,.pdf .s21-g .val{stroke-dashoffset:calc(346 * (1 - var(--v)))}
+.s21-g b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;margin-top:-70px;line-height:1}
+.s21-g p{font-size:16px;font-weight:700;margin:6px 0 10px}
+.s21-g small{display:block;font-size:12.5px;line-height:1.4;opacity:.65;max-width:240px;margin:0 auto;padding-top:10px;border-top:1px solid var(--linha-cl)}
+.s21-contas{position:absolute;left:780px;top:268px;width:740px;display:grid;gap:14px}
+.s21-eq{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:16px 18px;background:rgba(255,255,255,.04);border-left:3px solid var(--vm-3)}
+.s21-eq .ic-b{width:56px;height:56px;border-radius:50%;background:var(--navy-3);display:grid;place-items:center}
+.s21-eq .ic{width:28px;height:28px;color:#fff}
+.s21-eq b{display:block;font-size:17px;font-weight:800;margin-bottom:6px}
+.s21-eq .f{font-size:15px;font-weight:600;color:var(--vm-3);margin-bottom:6px}
+.s21-eq .fr{display:inline-flex;flex-direction:column;align-items:center}
+.s21-eq .fr i{font-style:normal;padding:1px 8px}
+.s21-eq .fr i:first-child{border-bottom:2px solid currentColor}
+.s21-eq small{font-size:12.5px;opacity:.7;line-height:1.4}
+.s21-exp{position:absolute;left:80px;top:700px;width:620px}

@@ -1,0 +1,28 @@
+/* 27 encerramento */
+.s27-foto{position:absolute;inset:0;z-index:0}
+.s27-foto img{position:absolute;right:-240px;top:0;height:100%;width:auto;opacity:.8}
+.s27-foto::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 38%,rgba(10,12,16,.75) 62%,rgba(10,12,16,.35))}
+.s27-txt{position:absolute;left:80px;top:130px;width:780px}
+.s27-txt .rot{color:var(--vm-3);margin-bottom:14px}
+.s27 h2{font-size:64px;margin-bottom:22px}
+.s27 .lead{max-width:700px;margin-bottom:30px}
+.s27-prox{list-style:none;display:flex;gap:0;margin-bottom:34px;counter-reset:p}
+.s27-prox li{flex:1;font-size:14px;line-height:1.45;padding:14px 18px 0 0;border-top:3px solid rgba(255,255,255,.25);position:relative;opacity:.9}
+.s27-prox li:first-child{border-top-color:var(--vm)}
+.s27-prox li::before{content:'';position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:#fff}
+.s27-prox li:first-child::before{background:var(--vm);animation:pulso 1.8s ease-in-out infinite}
+.s27-prox b{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vm-3);margin-bottom:4px}
+.s27-zap svg{stroke:currentColor}
+.s27-cartao{position:absolute;right:80px;top:200px;width:520px;padding:34px 36px;background:rgba(10,12,16,.82);border:1px solid var(--linha-cl);backdrop-filter:blur(6px)}
+.s27-logos{display:flex;align-items:center;gap:16px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--linha-cl)}
+.s27-logos .tcl{height:34px}.s27-logos .lab{height:26px}
+.s27-logos span{opacity:.6;font-weight:600}
+.s27-quem{font-size:14px;opacity:.85;margin-bottom:18px}
+.s27-quem b{display:block;font-size:22px;font-weight:800;opacity:1}
+.s27-cont{list-style:none;display:grid;gap:12px}
+.s27-cont li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.45}
+.s27-cont .ic{width:22px;height:22px;color:var(--vm-3)}
+.s27-cont a{color:#fff;text-decoration:none;font-weight:600}
+.s27-cont a:hover{color:var(--vm-3);text-decoration:underline}
+.s27-cnpj{font-size:11px;opacity:.55;margin-top:20px;line-height:1.4}
+.s27-fonte{z-index:2}

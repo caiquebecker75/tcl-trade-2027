@@ -1,0 +1,42 @@
+/* 23 cem moedas + verba arrastável + trimestres */
+.s23-tit{position:absolute;left:80px;top:108px;width:1440px}
+.s23 h2{font-size:50px;margin-bottom:12px}
+.s23 .lead{max-width:880px;font-size:17px}
+.s23-moedas{position:absolute;left:80px;top:290px;width:440px;height:440px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.s23 .m{display:block;border-radius:50%;aspect-ratio:1;transition:opacity .3s,transform .3s}
+.s23-moedas .m{transform:scale(0);animation:none}
+.tela.ativa .s23-moedas .m{animation:s23-cai .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--k) * 14ms + .5s)}
+.pdf .s23-moedas .m{transform:none}
+@keyframes s23-cai{from{transform:scale(0)}to{transform:scale(1)}}
+.tela.ativa .s23-moedas .m{transform:scale(1)}
+.f-mpdv{background:var(--vm)}.f-midia{background:var(--ink)}.f-treino{background:var(--navy-3)}.f-servico{background:#8FB6D6}.f-dados{background:var(--vm-3)}.f-reserva{background:#fff;box-shadow:inset 0 0 0 2px var(--cinza)}
+[data-acende] .s23-moedas .m{opacity:.12}
+[data-acende="mpdv"] .s23-moedas .f-mpdv,[data-acende="midia"] .s23-moedas .f-midia,[data-acende="treino"] .s23-moedas .f-treino,[data-acende="servico"] .s23-moedas .f-servico,[data-acende="dados"] .s23-moedas .f-dados,[data-acende="reserva"] .s23-moedas .f-reserva{opacity:1}
+.s23-lado{position:absolute;left:580px;top:284px;width:440px}
+.s23-lado .rot{color:var(--vm);margin-bottom:8px}
+.s23-leg{list-style:none}
+.s23-leg li{display:grid;grid-template-columns:20px 64px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.s23-leg li:hover{background:var(--paper)}
+.s23-leg .m{width:18px;height:18px}
+.s23-leg b{font-weight:900;font-size:16px}
+.s23-leg em{font-style:normal;font-weight:800;font-size:13px;color:var(--vm);white-space:nowrap}
+.s23-slider{margin-top:22px;padding:16px 18px;background:var(--ink);color:#fff}
+.s23-slider label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.s23-slider label span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.s23-slider label b{font-size:26px;font-weight:900;color:var(--vm-3)}
+.s23-slider input{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--vm) var(--p,20%),rgba(255,255,255,.25) var(--p,20%));outline:none}
+.s23-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--vm)}
+.s23-slider .clique{margin-top:12px;opacity:.85}
+.s23-tris{position:absolute;left:1090px;top:284px;width:430px}
+.s23-tris .rot{color:var(--vm);margin-bottom:8px}
+.s23-barras{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:290px;border-bottom:2px solid var(--ink)}
+.s23-tri{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.s23-tri i{display:block;width:100%;height:var(--h);background:var(--navy-3);transform-origin:bottom}
+.s23-tri:last-child i{background:var(--vm)}
+.tela.ativa .s23-tri i{animation:s23-sobe 1s cubic-bezier(.2,.7,.2,1) both .9s}
+@keyframes s23-sobe{from{transform:scaleY(0)}}
+.s23-tri .v{font-size:22px;font-weight:900;margin-bottom:6px}
+.s23-tri b{position:absolute;bottom:-28px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.s23-tri em{position:absolute;bottom:-48px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--vm);white-space:nowrap}
+.s23-nota{margin-top:62px;font-size:13.5px;line-height:1.45;font-weight:600}
+.s23-exp{position:absolute;left:80px;top:756px;width:940px;max-width:none}

@@ -1,0 +1,29 @@
+/* 22 piloto: gráfico de diferença + quatro passos */
+.s22-tit{position:absolute;left:80px;top:108px;width:1200px}
+.s22 h2{font-size:50px;margin-bottom:12px}
+.s22 .lead{max-width:900px;font-size:17px}
+.s22-graf{position:absolute;left:80px;top:290px;width:820px}
+.s22-graf .rot{color:var(--vm);margin-bottom:8px}
+.s22-graf svg{width:820px;height:400px;display:block}
+.s22-graf .janela{fill:var(--vm-4)}
+.s22-graf .jt{font:700 11px var(--fonte);letter-spacing:.12em;text-transform:uppercase;fill:var(--vm);text-anchor:middle}
+.s22-graf .grade{stroke:var(--linha);stroke-width:1}
+.s22-graf .ctl{fill:none;stroke:var(--navy-3);stroke-width:3;stroke-dasharray:8 6}
+.s22-graf .atv{fill:none;stroke:var(--vm);stroke-width:4;stroke-dasharray:1100;stroke-dashoffset:1100;transition:stroke-dashoffset 2.2s ease .9s}
+.tela.ativa .s22-graf .atv,.pdf .s22-graf .atv{stroke-dashoffset:0}
+.s22-graf .dif{fill:rgba(230,76,61,.22);opacity:0;transition:opacity .8s ease 2.6s}
+.tela.ativa .s22-graf .dif,.pdf .s22-graf .dif{opacity:1}
+.s22-graf .atv-p{fill:var(--vm);stroke:#fff;stroke-width:3}
+.s22-graf .eixo text{font:700 12px var(--fonte);fill:var(--cinza);text-anchor:middle}
+.s22-graf .lb{font:800 13px var(--fonte)}
+.s22-graf .atv-t{fill:var(--vm)}.s22-graf .ctl-t{fill:var(--navy-3)}
+.s22-graf .dif-t{fill:var(--ink);font-size:12px}
+.s22-graf .base-t{fill:var(--cinza);font-weight:700;font-size:12px}
+.s22-passos{position:absolute;left:960px;top:282px;width:560px;list-style:none;display:grid;gap:12px;counter-reset:p}
+.s22-passos li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--linha);position:relative}
+.s22-passos span{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.s22-passos li:last-child span{background:var(--vm)}
+.s22-passos .ic{width:26px;height:26px}
+.s22-passos b{display:block;font-size:17px;font-weight:800;margin-bottom:4px}
+.s22-passos p{font-size:13.5px;line-height:1.45;opacity:.85}
+.s22-exp{position:absolute;left:80px;top:744px;width:820px;max-width:none}

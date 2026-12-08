@@ -1,0 +1,31 @@
+/* 25 quatro decisões em leque */
+.s25{background:radial-gradient(900px 700px at 70% 55%,#F06A58,var(--vm) 55%,var(--vm-2))}
+.s25-tit{position:absolute;left:80px;top:110px;width:520px}
+.s25 h2{font-size:54px;margin-bottom:16px}
+.s25 .lead{font-size:17px;margin-bottom:16px}
+.s25-placar{display:flex;align-items:baseline;gap:12px;margin-top:24px}
+.s25-placar b{font-size:110px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.s25-placar span{font-size:15px;font-weight:700;opacity:.85}
+.s25-cartas{position:absolute;left:660px;top:120px;width:860px;height:640px}
+.s25 .dec{position:absolute;width:380px;height:280px;background:#fff;color:var(--ink);text-align:left;padding:26px 28px;box-shadow:0 26px 40px -22px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s,color .3s,opacity .75s}
+.s25 .dec.c1{left:0;top:0;rotate:-3deg}.s25 .dec.c2{left:420px;top:20px;rotate:2.5deg}
+.s25 .dec.c3{left:20px;top:320px;rotate:2deg}.s25 .dec.c4{left:430px;top:330px;rotate:-2.5deg}
+.s25 .dec:hover{transform:translateY(-6px)}
+.s25 .dec .gr{width:44px;height:44px;color:var(--vm);margin-bottom:14px}
+.s25 .dec b{display:block;font-size:22px;font-weight:800;margin-bottom:8px}
+.s25 .dec p{font-size:14.5px;line-height:1.5;opacity:.85}
+.s25 .dec .ck{position:absolute;right:22px;top:22px;width:42px;height:42px;border-radius:50%;border:2px dashed var(--cinza);display:grid;place-items:center}
+.s25 .dec .ck .ic{width:24px;height:24px;color:#fff;opacity:0}
+.s25 .dec.on{background:var(--ink);color:#fff}
+.s25 .dec.on .gr{color:var(--vm-3)}
+.s25 .dec.on .ck{background:#1F9D55;border:0;animation:s25-ok .4s cubic-bezier(.2,1.6,.4,1)}
+.s25 .dec.on .ck .ic{opacity:1}
+@keyframes s25-ok{from{transform:scale(.3)}}
+.selo-ok{position:absolute;left:290px;top:210px;width:240px;height:240px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;box-shadow:0 0 0 10px rgba(255,255,255,.5),0 30px 50px -10px rgba(0,0,0,.4);opacity:0;transform:scale(.2) rotate(-20deg);transition:opacity .4s,transform .6s cubic-bezier(.2,1.5,.4,1);pointer-events:none;z-index:3}
+.selo-ok.on{opacity:1;transform:rotate(-8deg)}
+.selo-ok .ic{width:54px;height:54px}
+.selo-ok b{font-size:22px;font-weight:900;line-height:1.1;max-width:170px}
+.selo-ok span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.s25-insumos{position:absolute;left:80px;top:610px;width:520px;font-size:13.5px;line-height:1.5;padding-top:12px;border-top:1.5px solid rgba(255,255,255,.5)}
+.s25-insumos .rot{margin-bottom:6px}
+.s25-exp{position:absolute;left:80px;top:730px;width:520px}

@@ -1,0 +1,26 @@
+/* 08 alvo com três anéis */
+.s08-alvo{position:absolute;left:830px;top:120px;width:700px;height:700px}
+.s08-alvo svg{position:absolute;inset:0;width:100%;height:100%}
+.s08-alvo .an.c{fill:var(--branco);stroke:var(--linha);stroke-width:1.5;stroke-dasharray:4 6}
+.s08-alvo .an.b{fill:#E7EBF0;stroke:var(--navy-3);stroke-width:1.5}
+.s08-alvo .an.a{fill:var(--vm)}
+.s08-alvo .giro{fill:none;stroke:var(--vm);stroke-width:2;stroke-dasharray:3 16;transform-box:fill-box;transform-origin:center;animation:gira-l 30s linear infinite}
+.s08-alvo .sobe{fill:none;stroke:var(--vm);stroke-width:2}
+.s08-letra{position:absolute;left:350px;top:350px;transform:translate(-50%,-50%);text-align:center;color:#fff;display:none}
+.s08-alvo .ch{position:absolute;font-size:12.5px;font-weight:700;padding:6px 10px;white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.tela.ativa .s08-alvo .ch{opacity:1;transform:none}
+.tela.ativa .s08-alvo .ch.a{transition-delay:.6s}.tela.ativa .s08-alvo .ch.b{transition-delay:.9s}.tela.ativa .s08-alvo .ch.c{transition-delay:1.2s}
+.s08-alvo .ch.a{background:#fff;color:var(--vm);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.s08-alvo .ch.b{background:var(--navy-3);color:#fff}
+.s08-alvo .ch.c{background:var(--paper);border:1.5px dashed var(--cinza);color:var(--ink)}
+.s08-nota{position:absolute;width:170px;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--vm)}
+.s08-txt{position:absolute;left:80px;top:120px;width:640px}
+.s08 h2{font-size:54px;margin-bottom:34px}
+.s08-niveis{list-style:none;display:grid;gap:22px;margin-bottom:30px}
+.s08-niveis li{display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:start}
+.s08-niveis i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:26px}
+.s08-niveis i.a{background:var(--vm);color:#fff}
+.s08-niveis i.b{background:var(--navy-3);color:#fff}
+.s08-niveis i.c{border:2px dashed var(--cinza)}
+.s08-niveis b{font-size:22px;font-weight:800}
+.s08-niveis p{font-size:15px;line-height:1.5;margin-top:4px;opacity:.85}

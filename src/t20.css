@@ -1,0 +1,27 @@
+/* 20 raias TCL e varejista */
+.s20-tit{position:absolute;left:80px;top:108px;width:1100px}
+.s20 h2{font-size:50px;margin-bottom:12px}
+.s20-raias{position:absolute;left:80px;top:300px;width:1440px;height:440px}
+.s20-lado{position:absolute;left:0;width:200px;height:170px;display:flex;align-items:center;gap:12px;padding-left:20px}
+.s20-lado.tcl{top:0;background:var(--vm-4)}
+.s20-lado.tcl img{height:30px}
+.s20-lado.var{top:270px;background:#E3E7EC}
+.s20-lado.var .ic{width:32px;height:32px;color:var(--navy-3)}
+.s20-lado.var b{font-size:20px;font-weight:800;color:var(--navy-3)}
+.s20-raias::before,.s20-raias::after{content:'';position:absolute;left:200px;right:0;height:170px}
+.s20-raias::before{top:0;background:linear-gradient(90deg,rgba(251,227,223,.6),rgba(251,227,223,.1))}
+.s20-raias::after{top:270px;background:linear-gradient(90deg,rgba(227,231,236,.7),rgba(227,231,236,.1))}
+.s20-meio{position:absolute;left:230px;right:30px;top:200px;height:40px;z-index:1}
+.s20-meio svg{width:100%;height:100%}
+.s20-meio path{stroke:var(--ink);stroke-width:2.5;fill:none}
+.s20-passo{position:absolute;top:186px;width:270px;margin-left:-135px;display:flex;align-items:center;gap:10px;background:var(--paper);padding:4px 10px 4px 4px;z-index:2}
+.s20-passo .n{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--vm)}
+.s20-passo b{font-size:16px;font-weight:800;line-height:1.2}
+.s20-passo.p1{left:350px}.s20-passo.p2{left:640px}.s20-passo.p3{left:930px}.s20-passo.p4{left:1220px}
+.s20-c{position:absolute;width:250px;margin-left:-125px;font-size:14px;line-height:1.48;padding:16px 0;z-index:2}
+.s20-c.t{top:0;border-bottom:3px solid var(--vm)}
+.s20-c.v{top:270px;border-top:3px solid var(--navy-3)}
+.s20-c.p1{left:350px}.s20-c.p2{left:640px}.s20-c.p3{left:930px}.s20-c.p4{left:1220px}
+.s20-c.t::after,.s20-c.v::after{content:'';position:absolute;left:50%;width:2px;height:28px;background:currentColor;opacity:.3}
+.s20-c.t::after{bottom:-31px}.s20-c.v::after{top:-31px}
+.s20-exp{position:absolute;left:80px;top:766px;width:1000px;max-width:none}

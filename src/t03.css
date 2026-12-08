@@ -1,0 +1,16 @@
+/* 03 roteiro: linha de metrô com seis estações */
+.s03-tit{position:absolute;left:80px;top:120px;width:900px}
+.s03-tit h2{font-size:64px;margin-bottom:14px}
+.s03-tit .clique{margin-top:18px}
+.s03-linha{position:absolute;left:80px;right:80px;top:420px;height:360px}
+.s03-trilho{position:absolute;left:0;top:0;width:100%;height:120px}
+.s03-trilho path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:10;stroke-linecap:round}
+.s03-trilho path.corre-linha{stroke:#fff;stroke-width:3;stroke-dasharray:2 14}
+.s03-trem{position:absolute;top:51px;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px #fff;animation:trem 9s cubic-bezier(.6,0,.4,1) infinite;z-index:2}
+@keyframes trem{0%{left:1%}100%{left:98%}}
+.s03-est{position:absolute;top:22px;width:224px;margin-left:-38px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:3}
+.s03-est .n{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--vm);display:grid;place-items:center;font-size:26px;font-weight:900;border:4px solid var(--ink);transition:transform .25s,background .25s,color .25s;margin-bottom:10px}
+.s03-est b{font-size:26px;font-weight:800}
+.s03-est em{font-style:normal;font-size:16px;line-height:1.45;opacity:.92;font-weight:500;max-width:205px}
+.s03-est:hover .n{transform:scale(1.15);background:var(--ink);color:#fff}
+.s03-exp{position:absolute;left:80px;bottom:80px;max-width:900px}

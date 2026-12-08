@@ -1,0 +1,22 @@
+/* 14 quatro rotas que convergem na escolha */
+.s14-tit{position:absolute;left:80px;top:110px;width:1000px}
+.s14 h2{font-size:52px;margin-bottom:12px}
+.s14-mapa{position:absolute;left:80px;top:240px;width:1440px;height:560px}
+.s14-mapa>svg{position:absolute;inset:0;width:100%;height:100%}
+.s14-mapa .rota{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12;stroke-linecap:round}
+.s14-mapa .rota.vai{stroke:var(--vm-3);stroke-width:3;stroke-dasharray:3 22;animation:corre-r 1.2s linear infinite}
+@keyframes corre-r{to{stroke-dashoffset:-50}}
+.s14-c{position:absolute;left:0;width:470px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;transform:translateY(-50%)}
+.s14-c.anima{transform:translate(-30px,-50%)}
+.tela.ativa .s14-c.anima{transform:translateY(-50%)}
+.s14-c .bola{width:72px;height:72px;border-radius:50%;background:var(--navy-2);border:2px solid var(--vm-3);display:grid;place-items:center;color:#fff}
+.s14-c .bola .ic{width:32px;height:32px}
+.s14-c b{display:block;font-size:17px;font-weight:800;margin-bottom:4px}
+.s14-c p{font-size:13px;line-height:1.45;opacity:.78;max-width:250px}
+.s14-c.k1{top:60px}.s14-c.k2{top:200px}.s14-c.k3{top:360px}.s14-c.k4{top:500px}
+.s14-cassete{position:absolute;left:520px;top:450px;width:150px;opacity:.95;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.s14-alvo{position:absolute;left:1110px;top:280px;width:300px;height:300px;margin:-150px 0 0 -40px;border-radius:50%;background:var(--vm);display:grid;place-content:center;justify-items:center;text-align:center;padding:30px;gap:8px;box-shadow:0 0 0 14px rgba(230,76,61,.18),0 0 0 30px rgba(230,76,61,.08)}
+.s14-alvo .ic{width:44px;height:44px}
+.s14-alvo b{font-size:24px;font-weight:900;line-height:1.1}
+.s14-alvo p{font-size:13.5px;line-height:1.4;opacity:.9;max-width:200px}
+.s14-exp{position:absolute;left:1090px;top:690px;width:430px;font-size:14px}

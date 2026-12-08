@@ -1,0 +1,32 @@
+/* 19 celular com página de produto e quatro chamadas */
+.s19{background:radial-gradient(700px 600px at 50% 62%,var(--navy-3),var(--navy) 70%)}
+.s19-tit{position:absolute;left:80px;top:108px;right:80px;text-align:center}
+.s19 h2{font-size:50px;margin-bottom:12px}
+.s19 .lead{max-width:880px;margin:0 auto;font-size:17px}
+.s19-cena{position:absolute;left:80px;top:270px;width:1440px;height:560px}
+.s19-fios{position:absolute;inset:0;width:100%;height:100%}
+.s19-fios path{fill:none;stroke:var(--vm-3);stroke-width:2}
+.s19-fios circle{fill:var(--vm-3)}
+.s19-cel{position:absolute;left:600px;top:0;width:240px;height:490px;border-radius:36px;background:#05080C;padding:12px;box-shadow:0 0 0 2px #2C3440,0 40px 70px -20px rgba(0,0,0,.8)}
+.s19-cel::before{content:'';position:absolute;left:50%;top:18px;width:70px;height:18px;margin-left:-35px;border-radius:10px;background:#05080C;z-index:2}
+.tela-cel{width:100%;height:100%;border-radius:26px;background:#fff;color:var(--ink);overflow:hidden;padding:44px 14px 14px;display:flex;flex-direction:column;gap:7px}
+.cel-topo .busca{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;background:var(--paper-2);padding:7px 9px;border-radius:14px;color:var(--cinza)}
+.cel-topo .ic{width:13px;height:13px}
+.cel-foto{height:170px;display:grid;place-items:center;background:var(--paper);border-radius:10px}
+.cel-foto img{height:154px}
+.cel-marca{font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--vm)}
+.cel-nome{font-size:15px;font-weight:800;line-height:1.1}
+.cel-chips{display:flex;gap:4px}
+.cel-chips span{font-size:9px;font-weight:700;border:1px solid var(--linha);padding:3px 6px;border-radius:8px}
+.cel-estoque{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#1F8A4C}
+.cel-estoque i{width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:pulso 1.6s ease-in-out infinite}
+.cel-bt{background:var(--vm);color:#fff;text-align:center;font-size:11px;font-weight:800;padding:9px;border-radius:8px}
+.cel-qr{display:flex;align-items:center;gap:6px;font-size:9px;line-height:1.3;font-weight:600;opacity:.75;margin-top:auto}
+.cel-qr .ic{width:22px;height:22px}
+.s19-call{position:absolute;width:360px}
+.s19-call .n{width:36px;height:36px;border-radius:50%;background:var(--vm);display:inline-grid;place-items:center;font-weight:900;font-size:16px;margin-bottom:8px}
+.s19-call b{display:block;font-size:19px;font-weight:800;margin-bottom:6px}
+.s19-call p{font-size:14px;line-height:1.5;opacity:.82}
+.s19-call.c1{left:40px;top:70px}.s19-call.c2{left:40px;top:350px}
+.s19-call.c3{left:1040px;top:70px}.s19-call.c4{left:1040px;top:350px}
+.s19-exp{position:absolute;left:80px;right:80px;bottom:72px;max-width:none;text-align:center}

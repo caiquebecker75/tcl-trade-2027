@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1600"><meta name="robots" content="noindex">
+<title>Abrir em HTML</title>
+<!-- Primeira página do PDF (fonte/gerar-pdf.mjs): leva quem recebeu o PDF para a versão em HTML. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden;background:#0A0C10;color:#fff;font-family:'Montserrat',Arial,sans-serif}
+.foto{position:absolute;inset:0;background:url(assets/img/p416bf-banner.jpg) right center/cover no-repeat;opacity:.55}
+.foto::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0A0C10 40%,rgba(10,12,16,.6))}
+.faixa{position:absolute;left:0;right:0;bottom:0;height:10px;background:#E64C3D}
+.topo{position:absolute;left:110px;right:110px;top:70px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.topo .m{display:flex;gap:16px;align-items:center}.topo img.t{height:34px}.topo img.l{height:24px}.topo .x{opacity:.6}
+h1{position:absolute;left:110px;top:190px;width:860px;font-weight:900;font-size:84px;line-height:1;letter-spacing:-.03em}
+h1 em{font-style:normal;color:#FF7A6B}
+p{position:absolute;left:110px;top:480px;width:800px;font-size:22px;line-height:1.5;font-weight:500;opacity:.92}
+.bt{position:absolute;left:110px;top:640px;display:flex;align-items:center;gap:16px;background:#E64C3D;color:#fff;font-weight:800;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding:24px 32px;text-decoration:none}
+.u{position:absolute;left:110px;top:732px;font-size:16px;font-weight:600;opacity:.8}
+.q{position:absolute;right:130px;top:240px;width:360px;text-align:center}
+.q img{width:360px;height:360px;display:block;background:#fff;padding:14px;box-shadow:14px 14px 0 #E64C3D}
+.q span{display:block;margin-top:34px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+</style></head><body>
+<div class="foto"></div><div class="faixa"></div>
+<div class="topo"><div class="m"><img class="t" src="assets/logos/tcl-branco.svg" alt="TCL"><span class="x">×</span><img class="l" src="assets/logos/logo-branco.svg" alt="75 LAB"></div><span>Calendário sazonal e trade marketing 2027</span></div>
+<h1>Esta apresentação foi feita <em>em HTML.</em></h1>
+<p>Este PDF mostra cada tela de forma estática, com uma página por aba. No link, a apresentação tem animações, a roda do ano, as 20 ocasiões clicáveis, o mapa por praça e a verba que você arrasta para ver a conta.</p>
+<a class="bt" href="https://projetos.75lab.com.br/tcl-trade-2027/">Clique aqui para acessar a apresentação completa →</a>
+<span class="u">projetos.75lab.com.br/tcl-trade-2027</span>
+<div class="q"><img src="assets/img/qr-deck.svg" alt="QR para a apresentação"><span>Ou aponte a câmera do celular</span></div>
+</body></html>

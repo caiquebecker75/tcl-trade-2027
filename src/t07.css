@@ -1,0 +1,23 @@
+/* 07 vitrine escura com piso iluminado */
+.s07{background:linear-gradient(180deg,#07090D 0%,#0E1A24 62%,#13293A 100%)}
+.s07-tit{position:absolute;left:80px;top:110px;width:1100px}
+.s07 h2{font-size:50px;margin-bottom:12px}
+.s07-tit .lead{max-width:980px;font-size:17px;opacity:.85}
+.s07-vitrine{position:absolute;left:80px;right:80px;top:300px;height:470px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.s07-luz{position:absolute;left:-80px;right:-80px;top:240px;height:220px;background:radial-gradient(60% 50% at 50% 0%,rgba(230,76,61,.28),transparent 70%);pointer-events:none}
+.s07-p{position:relative;display:flex;flex-direction:column}
+.s07-p .img{height:250px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.25)}
+.s07-p .img::after{content:'';position:absolute;left:15%;right:15%;bottom:-1px;height:24px;background:radial-gradient(50% 100% at 50% 100%,rgba(255,255,255,.22),transparent);pointer-events:none}
+.s07-p .img img{max-height:240px;max-width:100%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.6));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.s07-p:hover .img img{transform:translateY(-10px) scale(1.04)}
+.s07-p .img.ar{flex-direction:column;justify-content:center;gap:16px}
+.s07-p .img.ar img{width:250px}.s07-p .img.ar img.b{width:250px;opacity:.9}
+.s07-p .img.tv img{width:270px}
+.s07-p .rot{color:var(--vm-3);margin-bottom:6px}
+.s07-p:not(.foco) .rot{color:var(--prata)}
+.s07-p h3{font-size:22px;margin-bottom:8px}
+.s07-p .papel{font-size:13.5px;line-height:1.5;opacity:.85}
+.s07-p .papel b{display:block;font-weight:700;opacity:1;margin-top:4px}
+.s07-p .fato{margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border:1px solid rgba(255,255,255,.3);align-self:flex-start}
+.s07-p.foco .fato{background:var(--vm);border-color:var(--vm)}
+.s07-teo{position:absolute;right:80px;top:150px;max-width:330px}

@@ -1,0 +1,184 @@
+/* TCL × 75 LAB · motor do deck. Identidade TCL: vermelho do site (#E64C3D), preto, branco e o azul profundo das cenas de produto.
+   Fonte da marca no site é Gotham (TCLSans-Unity); aqui entra a Montserrat, a gratuita mais próxima. Cantos retos, linhas finas. */
+:root{
+  --vm:#E64C3D;--vm-2:#C93A2C;--vm-3:#FF7A6B;--vm-4:#FBE3DF;
+  --ink:#0A0C10;--ink-2:#14171D;--grafite:#22262E;
+  --navy:#0B1A25;--navy-2:#11283A;--navy-3:#1B3A52;
+  --paper:#F5F4F1;--paper-2:#ECEAE5;--branco:#FFFFFF;
+  --prata:#C8CDD4;--cinza:#6C727C;
+  --linha:rgba(10,12,16,.14);--linha-cl:rgba(255,255,255,.18);
+  --fonte:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);overflow:hidden;color:var(--ink);font-family:var(--fonte);-webkit-font-smoothing:antialiased}
+body.tem-mouse,body.tem-mouse *{cursor:none!important}
+button{font:inherit;color:inherit;background:none;border:0}
+img{display:block}
+svg{overflow:visible}
+#wrap{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform-origin:center;overflow:hidden;--mx:70%;--my:30%}
+
+/* telas */
+.tela{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transform:scale(1.015);filter:blur(6px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s ease,visibility .6s}
+.tela.ativa,.tela.visivel{opacity:1;visibility:visible;transform:none;filter:none}
+.tela.saindo{transform:scale(.985);filter:blur(4px)}
+.tela.claro{background:var(--paper);color:var(--ink)}
+.tela.branco{background:var(--branco);color:var(--ink)}
+.tela.escuro{background:var(--navy);color:var(--branco)}
+.tela.preto{background:var(--ink);color:var(--branco)}
+.tela.vermelho{background:var(--vm);color:var(--branco)}
+.tela::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(640px circle at var(--mx) var(--my),rgba(230,76,61,.07),transparent 60%)}
+.tela.escuro::before,.tela.preto::before{background:radial-gradient(640px circle at var(--mx) var(--my),rgba(120,170,210,.10),transparent 60%)}
+.tela.vermelho::before{background:radial-gradient(640px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 60%)}
+.tela>*{position:relative;z-index:1}
+.tela>.marcas,.tela>.fonte,.tela>.abs{position:absolute}
+
+/* tipografia */
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow b{color:var(--vm);font-weight:800;margin-right:6px}
+.escuro .eyebrow b,.preto .eyebrow b{color:var(--vm-3)}
+.vermelho .eyebrow b{color:var(--ink)}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:58px}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--vm)}
+.escuro h1 em,.escuro h2 em,.preto h2 em,.preto h1 em{color:var(--vm-3)}
+.vermelho h1 em,.vermelho h2 em{color:var(--ink)}
+.rot{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.lead{font-size:19px;line-height:1.5;font-weight:500;max-width:640px}
+.txt{font-size:15px;line-height:1.5}
+.fonte{left:80px;right:400px;bottom:28px;font-size:11px;line-height:1.4;opacity:.6;font-weight:500}
+.explica{font-size:15px;line-height:1.5;font-weight:500;max-width:620px}
+.explica b{font-weight:800;color:var(--vm)}
+.escuro .explica b,.preto .explica b{color:var(--vm-3)}
+.vermelho .explica b{color:var(--ink)}
+
+/* teoria em etiqueta */
+.teoria{display:inline-flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;max-width:460px;padding:10px 14px;border:1px solid currentColor;border-left:4px solid var(--vm);background:rgba(255,255,255,.55)}
+.escuro .teoria,.preto .teoria{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3);border-left-color:var(--vm-3)}
+.vermelho .teoria{background:rgba(0,0,0,.12);border-left-color:var(--ink)}
+.teoria b{font-weight:800;white-space:nowrap}
+
+/* moldura: logos */
+.marcas{position:absolute;top:34px;left:80px;right:80px;display:flex;align-items:center;gap:26px;z-index:5;height:30px}
+.marcas .par{display:flex;align-items:center;gap:12px}
+.marcas .par img.tcl{height:24px}
+.marcas .par img.lab{height:17px}
+.marcas .x{font-size:12px;opacity:.55;font-weight:600}
+.marcas .eyebrow{opacity:.85;padding-left:24px;border-left:1px solid currentColor}
+
+/* botões e chamadas */
+.botao{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:16px 22px;border:2px solid currentColor;color:inherit;text-decoration:none;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.botao:hover{background:var(--branco);color:var(--vm);border-color:var(--branco);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.botao.cheio{background:var(--vm);color:var(--branco);border-color:var(--vm)}
+.botao svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.clique{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.clique svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:toque 1.6s ease-in-out infinite}
+@keyframes toque{50%{transform:translateY(-3px) rotate(-6deg)}}
+.pdf .clique{display:none}
+
+/* abas com temporizador */
+.aba{position:relative;transition:opacity .25s,background .25s,color .25s,transform .25s}
+.aba .barra{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--vm)}
+.aba.on.corre .barra{width:100%;transition:width var(--t) linear}
+.painel{display:none}
+.painel.on{display:block;animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
+.painel.grade.on{display:grid}.painel.flex.on{display:flex}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+
+/* entrada dos elementos: só anima quando a cortina sai */
+.anima{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.anima.esq{transform:translateX(-30px)}.anima.dir{transform:translateX(30px)}.anima.zoom{transform:scale(.9)}
+.tela.ativa .anima{opacity:1;transform:none}
+.tela.ativa .d1{transition-delay:.12s}.tela.ativa .d2{transition-delay:.24s}.tela.ativa .d3{transition-delay:.36s}.tela.ativa .d4{transition-delay:.48s}.tela.ativa .d5{transition-delay:.6s}.tela.ativa .d6{transition-delay:.72s}.tela.ativa .d7{transition-delay:.84s}.tela.ativa .d8{transition-delay:.96s}.tela.ativa .d9{transition-delay:1.1s}
+
+/* ícones de linha que se desenham */
+.ic{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic use{stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.4s ease .35s}
+.tela.ativa .ic use,.pdf .ic use{stroke-dashoffset:0}
+.ic.respira{animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.07)}}
+/* linha tracejada que corre */
+.corre-linha{stroke-dasharray:6 8;animation:corre 1.4s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-28}}
+.pulso{animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.18)}}
+.flutua{animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-10px)}}
+
+/* fio da história no topo */
+#fio{position:absolute;top:36px;right:250px;display:flex;gap:4px;list-style:none;z-index:40;transition:opacity .4s}
+#fio.some{opacity:0;pointer-events:none}
+#fio li{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;opacity:.38;border-bottom:2px solid transparent;transition:all .3s}
+#fio li.feito{opacity:.62}
+#fio li.on{opacity:1;border-bottom-color:var(--vm)}
+[data-fundo="escuro"] #fio{color:var(--branco)}
+[data-fundo="vermelho"] #fio{color:var(--branco)}
+[data-fundo="vermelho"] #fio li.on{border-bottom-color:var(--branco)}
+
+/* topo, rodapé, sumário, roteiro, caixa, cursor */
+#topoBt{position:absolute;right:80px;top:34px;display:flex;gap:8px;z-index:40}
+#topoBt button,#topoBt a{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:1.5px solid currentColor;color:inherit;text-decoration:none;opacity:.7}
+#topoBt button:hover,#topoBt a:hover{opacity:1;background:var(--vm);color:var(--branco);border-color:var(--vm)}
+[data-fundo="escuro"] #topoBt,[data-fundo="vermelho"] #topoBt{color:var(--branco)}
+#rodape{position:absolute;left:0;right:0;bottom:0;height:0;z-index:40}
+#prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(127,127,127,.18)}
+#prog i{display:block;height:100%;width:0;background:var(--vm);transition:width .5s}
+[data-fundo="vermelho"] #prog i{background:var(--branco)}
+#cont{position:absolute;right:178px;bottom:26px;font-size:12px;font-weight:700;letter-spacing:.08em}
+[data-fundo="escuro"] #cont,[data-fundo="escuro"] .nav button,[data-fundo="vermelho"] #cont,[data-fundo="vermelho"] .nav button{color:var(--branco)}
+.nav{position:absolute;right:80px;bottom:16px;display:flex;gap:6px}
+.nav button{width:40px;height:34px;border:1.5px solid currentColor;display:grid;place-items:center;opacity:.7}
+.nav button:hover{opacity:1;background:var(--vm);color:var(--branco);border-color:var(--vm)}
+.nav button:disabled{opacity:.2}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ant svg{transform:rotate(180deg)}
+#sumario{position:absolute;right:0;top:0;bottom:0;width:480px;background:var(--ink);color:var(--branco);z-index:60;padding:40px 36px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow:auto}
+#sumario.aberto{transform:none}
+#sumario h3{font-size:40px;margin-bottom:14px;color:var(--vm)}
+#sumario ul{list-style:none}
+#sumario li.cap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vm-3);margin:16px 0 4px}
+#sumario li button{display:flex;gap:14px;width:100%;text-align:left;padding:7px 0;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--linha-cl);opacity:.8}
+#sumario li button b{font-size:12px;color:var(--vm-3);padding-top:2px}
+#sumario li button:hover,#sumario li button.atual{opacity:1;color:var(--vm-3)}
+#sumario .fechar{position:absolute;right:28px;top:30px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--branco);padding:6px 10px}
+#fala{position:absolute;left:80px;right:80px;bottom:70px;background:rgba(10,12,16,.95);color:var(--branco);font-size:17px;line-height:1.55;padding:20px 26px;z-index:55;display:none;border-left:4px solid var(--vm)}
+#fala.on{display:block}
+aside.roteiro{display:none}
+#caixa{position:fixed;inset:0;background:rgba(10,12,16,.95);display:none;z-index:80;align-items:center;justify-content:center;padding:40px}
+#caixa.aberta{display:flex}
+#caixa img{max-width:90vw;max-height:86vh;object-fit:contain}
+#caixa .fechar{position:absolute;top:22px;right:28px;font-size:12px;font-weight:700;color:var(--branco);border:1.5px solid var(--branco);padding:10px 14px}
+#cursor,#anel{position:fixed;left:0;top:0;pointer-events:none;z-index:999;display:none}
+.tem-mouse.mexeu #cursor,.tem-mouse.mexeu #anel{display:block}
+#cursor{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--vm);box-shadow:0 0 0 2px #fff}
+#anel{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(255,255,255,.9);transition:width .2s,height .2s,margin .2s,background .2s}
+#anel.gr{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(230,76,61,.14)}
+
+/* cortina de transição: faixa vermelha TCL com as duas marcas */
+#wipe{position:absolute;inset:0;z-index:70;pointer-events:none}
+#wipe .wp-a,#wipe .wp-b{position:absolute;inset:0;transform:translateX(-101%)}
+#wipe .wp-a{background:var(--ink)}
+#wipe .wp-b{background:var(--vm);display:grid;place-items:center}
+#wipe .par-w{display:flex;align-items:center;gap:22px;color:#fff;font-weight:700;opacity:0}
+#wipe .par-w img{height:54px}#wipe .par-w img.l{height:34px}
+#wipe.vai .wp-a{animation:wpA .86s cubic-bezier(.7,0,.25,1) both}
+#wipe.vai .wp-b{animation:wpB .86s cubic-bezier(.7,0,.25,1) .05s both}
+#wipe.vai .par-w{animation:wpL .86s ease .05s both}
+@keyframes wpA{0%{transform:translateX(-101%)}45%,55%{transform:none}100%{transform:translateX(101%)}}
+@keyframes wpB{0%{transform:translateX(-101%)}45%,58%{transform:none}100%{transform:translateX(101%)}}
+@keyframes wpL{0%,30%{opacity:0;transform:scale(.9)}45%,58%{opacity:1;transform:none}75%,100%{opacity:0}}
+#wipe.capitulo.vai .wp-a,#wipe.capitulo.vai .wp-b,#wipe.capitulo.vai .par-w{animation-duration:1.15s}
+
+/* celular em pé */
+#girar{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  #girar{position:absolute;inset:0;z-index:90;background:var(--vm);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;font-size:54px;font-weight:800;text-align:center;padding:120px;line-height:1.15}
+  #girar svg{width:180px;height:180px;fill:none;stroke:#fff;stroke-width:1.4;animation:gira 2.4s ease-in-out infinite}
+  .pdf #girar{display:none}
+}
+@keyframes gira{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+
+/* modo PDF: tudo no estado final, sem animação */
+.pdf *,.pdf *::before,.pdf *::after{animation:none!important;transition:none!important}
+.pdf .anima{opacity:1;transform:none}
+.pdf #cursor,.pdf #anel,.pdf #topoBt,.pdf .nav,.pdf #wipe{display:none!important}

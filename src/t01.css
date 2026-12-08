@@ -1,0 +1,16 @@
+/* 01 capa: foto oficial da P416BF em tela cheia */
+.s01-foto{position:absolute;inset:0;z-index:0}
+.s01-foto img{position:absolute;right:-120px;top:0;height:100%;width:auto;transform:scale(1.06);transform-origin:70% 60%;transition:transform 9s ease-out}
+.s01.ativa .s01-foto img{transform:scale(1)}
+.s01-veu{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(6,14,20,.96) 0%,rgba(6,14,20,.86) 38%,rgba(6,14,20,.15) 62%,transparent 75%),linear-gradient(0deg,rgba(6,14,20,.7),transparent 30%)}
+.s01-txt{position:absolute;left:80px;top:150px;width:760px}
+.s01 h1{font-size:74px;line-height:1;margin:18px 0 24px;letter-spacing:-.03em}
+.s01 .rot{color:var(--vm-3)}
+.s01-sub{font-size:20px;line-height:1.5;font-weight:500;max-width:640px;opacity:.9}
+.s01-cats{display:flex;align-items:center;gap:10px;list-style:none;margin:34px 0 18px}
+.s01-cats li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.04em}
+.s01-cats li .ic{width:28px;height:28px}
+.s01-cats li.foco{background:var(--vm);border-color:var(--vm)}
+.s01-cats li.mais{border:0;padding:0 2px;font-size:22px;opacity:.6}
+.s01-lema{font-size:15px;opacity:.85;margin-bottom:34px}
+.s01-dica{position:absolute;left:80px;bottom:30px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;font-weight:600}

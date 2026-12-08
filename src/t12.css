@@ -1,0 +1,29 @@
+/* 12 Copa feminina: campo ao fundo, TV no meio, fatos nos cantos */
+.s12{background:radial-gradient(700px 500px at 50% 46%,#123A35,var(--navy) 70%)}
+.s12-campo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.s12-campo rect,.s12-campo path,.s12-campo circle{fill:none;stroke:rgba(255,255,255,.07);stroke-width:2}
+.s12-campo .ponto{fill:rgba(255,255,255,.2)}
+.s12-tit{position:absolute;left:80px;top:106px;width:1440px;text-align:center}
+.s12 h2{font-size:50px;margin-bottom:12px}
+.s12 .lead{max-width:900px;margin:0 auto;font-size:17px}
+.s12-centro{position:absolute;left:560px;top:270px;width:480px;height:300px}
+.s12-brilho{position:absolute;left:40px;top:20px;width:400px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,107,.45),transparent);filter:blur(10px);animation:pulso 3.4s ease-in-out infinite}
+.s12-tv{position:absolute;left:30px;top:10px;width:420px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+.s12-tvleg{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vm-3)}
+.s12-fato{position:absolute;width:300px;padding:16px 0 0;border-top:2px solid var(--vm-3)}
+.s12-fato b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-bottom:6px}
+.s12-fato>span{display:block;font-size:14px;line-height:1.45;opacity:.8}
+.s12-fato.f1{left:120px;top:282px}.s12-fato.f2{left:120px;top:440px}
+.s12-fato.f3{right:120px;top:282px;text-align:right}.s12-fato.f4{right:120px;top:440px;text-align:right}
+.s12-fato::before{content:'';position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--vm-3)}
+.s12-fato.f1::before,.s12-fato.f2::before{right:-6px}.s12-fato.f3::before,.s12-fato.f4::before{left:-6px}
+.s12-base{position:absolute;left:80px;right:80px;top:610px;display:grid;grid-template-columns:430px 1fr;gap:40px;align-items:end;padding-top:20px;border-top:1px solid var(--linha-cl)}
+.s12-prods{display:flex;align-items:flex-end;gap:14px;height:170px}
+.s12-prods figure{display:flex;flex-direction:column;align-items:center;gap:8px}
+.s12-prods img{width:110px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.s12-prods figure.alta img{width:auto;height:140px}
+.s12-prods figcaption{font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.s12-acoes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.s12-acoes li{font-size:13.5px;line-height:1.48;opacity:.92}
+.s12-acoes .ic{width:30px;height:30px;color:var(--vm-3);display:block;margin-bottom:8px}
+.s12-acoes b{display:block;font-size:15px;font-weight:800;margin-bottom:4px}

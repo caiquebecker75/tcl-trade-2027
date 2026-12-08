@@ -1,0 +1,42 @@
+/* 10 explorador das 20 ocasiões */
+.s10-tit{position:absolute;left:80px;top:100px;right:80px;display:flex;align-items:baseline;justify-content:space-between}
+.s10 h2{font-size:46px}
+.oc-linha{position:absolute;left:80px;right:80px;top:170px;height:120px}
+.oc-trilho{position:absolute;left:0;right:0;top:86px;height:4px;background:var(--linha)}
+.oc-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--vm);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.oc-meses{position:absolute;left:0;right:0;top:114px}
+.oc-meses span{position:absolute;transform:translateX(-50%);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.s10 .no{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;font-size:11px;font-weight:800;display:grid;place-items:center;overflow:hidden;transition:transform .25s}
+.s10 .no.f0{top:74px}.s10 .no.f1{top:40px}.s10 .no.f2{top:6px}
+.s10 .no.f1::after,.s10 .no.f2::after{content:'';position:absolute}
+.s10 .no.a{background:var(--vm);color:#fff}
+.s10 .no.b{background:var(--navy-3);color:#fff}
+.s10 .no.c{background:var(--paper);border:1.5px dashed var(--cinza)}
+.s10 .no:hover{transform:scale(1.2)}
+.s10 .no.on{transform:scale(1.35);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink);z-index:2}
+.s10 .no span{position:relative;z-index:1}
+.s10 .no .barra{height:100%;background:rgba(255,255,255,.35)}
+.oc-paineis{position:absolute;left:80px;right:80px;top:310px;height:500px}
+.oc-paineis .painel.on{display:grid;grid-template-columns:330px 290px 1fr 1fr;gap:0;height:100%;border-top:3px solid var(--ink)}
+.oc-paineis .painel>div{padding:24px 26px 0;border-right:1px solid var(--linha)}
+.oc-paineis .painel>div:first-child{padding-left:0}
+.oc-paineis .painel>div:last-child{border-right:0;padding-right:0}
+.oc-n{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.5}
+.oc-quando{font-size:15px;font-weight:700;margin:8px 0 6px;color:var(--vm)}
+.oc-cab h3{font-size:36px;line-height:1.05;margin-bottom:14px}
+.oc-cl{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;margin-bottom:18px}
+.oc-cl.a{background:var(--vm);color:#fff}.oc-cl.b{background:var(--navy-3);color:#fff}.oc-cl.c{border:1.5px dashed var(--cinza)}
+.oc-tit{font-size:20px;font-weight:700;line-height:1.3}
+.oc-num b{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.02;color:var(--vm);margin-bottom:12px}
+.oc-b .oc-num b,.oc-c .oc-num b{color:var(--ink)}
+.oc-num b.pal{font-size:30px;letter-spacing:-.02em}
+.oc-num p{font-size:13.5px;line-height:1.5;opacity:.8}
+.oc-prod .rot,.oc-mpdv .rot{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--vm)}
+.oc-mpdv .rot .ic{width:20px;height:20px}
+.oc-mpdv .rot:not(:first-child){margin-top:20px}
+.oc-imgs{display:flex;align-items:flex-end;gap:12px;height:210px;margin-bottom:14px}
+.oc-imgs img{max-height:210px;max-width:150px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.oc-imgs.n3 img{max-width:118px}.oc-imgs.n4 img,.oc-imgs.n5 img{max-width:86px}
+.oc-nomes{font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
+.oc-paineis .txt{font-size:13.5px;line-height:1.5}
+.oc-fonte{font-size:10.5px;opacity:.55;margin-top:18px;line-height:1.4}

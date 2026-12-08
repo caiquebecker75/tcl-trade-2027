@@ -1,0 +1,35 @@
+/* 09 a roda do ano */
+.s09{background:radial-gradient(900px 700px at 72% 52%,var(--navy-2),var(--navy) 70%)}
+.s09-txt{position:absolute;left:80px;top:130px;width:560px}
+.s09 h2{font-size:60px;margin-bottom:18px}
+.s09-leg{list-style:none;display:flex;gap:20px;margin:26px 0}
+.s09-leg li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.s09-leg .pt{position:static;transform:none}
+.s09 .explica{margin-bottom:24px}
+.s09-roda{position:absolute;left:800px;top:110px;width:720px;height:720px}
+.s09-roda>svg{position:absolute;inset:0;width:100%;height:100%}
+.s09-roda .r-ext{fill:none;stroke:rgba(255,255,255,.12);stroke-width:74}
+.s09-roda .r-pt{fill:none;stroke:rgba(255,255,255,.25);stroke-width:1;stroke-dasharray:2 6}
+.s09-roda .es{fill:none;stroke-width:16;stroke-linecap:round}
+.s09-roda .es.verao{stroke:#F2A33A}.s09-roda .es.outono{stroke:#B9805A}.s09-roda .es.inverno{stroke:#6FA8D6}.s09-roda .es.primavera{stroke:#8CC47A}
+.s09-roda .div{stroke:rgba(255,255,255,.12);stroke-width:1}
+.es-rot{position:absolute;transform:translate(-50%,-50%);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.7;white-space:nowrap}
+.pt{position:absolute;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);display:inline-block}
+.pt.a{background:var(--vm);box-shadow:0 0 0 4px rgba(230,76,61,.3)}
+.pt.b{background:#8FB6D6}
+.pt.c{border:2px solid rgba(255,255,255,.8);background:var(--navy)}
+.s09-roda .pt.a{animation:pulso 2.4s ease-in-out infinite}
+.s09-roda .mes{position:absolute;width:68px;height:68px;border-radius:50%;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--navy);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden}
+.s09-roda .mes:hover{border-color:#fff}
+.s09-roda .mes.on{background:var(--vm);border-color:var(--vm);transform:scale(1.12)}
+.s09-roda .mes .barra{height:100%;background:rgba(255,255,255,.22)}
+.s09-roda .ponteiro{position:absolute;left:358px;top:150px;width:4px;height:210px;transform-origin:2px 210px;transform:rotate(15deg);transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.s09-roda .ponteiro i{position:absolute;left:0;top:0;width:4px;height:40px;background:var(--vm);border-radius:2px}
+.s09-roda .ponteiro i::after{content:'';position:absolute;left:-5px;top:-8px;border:7px solid transparent;border-bottom:10px solid var(--vm)}
+.s09-roda .miolo{position:absolute;left:180px;top:180px;width:360px;height:360px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.s09-roda .painel{padding:0 50px}
+.s09-roda .painel .ic{width:40px;height:40px;color:var(--vm);margin:0 auto 6px;display:block}
+.s09-roda .painel h3{font-size:34px;margin-bottom:12px}
+.s09-roda .painel ul{list-style:none;display:grid;gap:6px}
+.s09-roda .painel li{font-size:14px;font-weight:600;line-height:1.35;padding-top:6px;border-top:1px solid var(--linha)}
+.s09-roda .painel li:first-child{border-top:0;color:var(--vm);font-weight:800}

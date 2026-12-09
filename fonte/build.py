@@ -17,7 +17,10 @@ def marcas(m):
             f'<img class="lab" src="{lab}" alt="Logo 75 LAB"></div>{eb}</div>')
 
 
-telas = ''.join((S / f).read_text() for f in sorted(p.name for p in S.glob('s[0-9]*.html')))
+arquivos = sorted(p.name for p in S.glob('s[0-9]*.html'))
+# o número do cabeçalho segue a ordem das telas (a capa não tem número)
+telas = ''.join(re.sub(r'\{\{marcas (claro|escuro|vermelho)\|[^|]+\|', lambda m, k=k: '{{marcas ' + m.group(1) + f'|{k:02d}|', (S / f).read_text())
+                for k, f in enumerate(arquivos))
 telas = telas.replace('{{mapa}}', (S / '_mapa.svg').read_text())
 telas = re.sub(r'\{\{marcas (claro|escuro|vermelho)\|([^|]*)\|([^}]*)\}\}', marcas, telas)
 shell = (S / 'shell.html').read_text()

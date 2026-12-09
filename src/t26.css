@@ -12,12 +12,13 @@
 .s26-esq .explica{position:absolute;left:0;top:590px;width:560px}
 .s26-indice{position:absolute;left:720px;top:112px;width:800px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .s26-grupo .rot{display:flex;align-items:center;gap:8px;color:var(--vm);margin:0 0 8px}
-.s26-grupo ol+.rot{margin-top:18px}
+.s26-grupo ol+.rot{margin-top:14px}
 .s26-grupo .rot .ic{width:20px;height:20px}
 .s26-grupo ol{list-style:none;counter-reset:f}
-.s26-grupo li{display:flex;align-items:baseline;gap:8px;font-size:12.5px;line-height:1.35;padding:5px 0;border-bottom:1px dotted rgba(10,12,16,.25)}
+.s26-grupo li{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:1.3;padding:4px 0;border-bottom:1px dotted rgba(10,12,16,.25)}
 .s26-grupo a{color:inherit;text-decoration:none;font-weight:600;flex:1}
 .s26-grupo a:hover{color:var(--vm);text-decoration:underline}
 .s26-grupo a::after{content:' ↗';font-size:10px;color:var(--vm)}
 .s26-grupo li span{font-size:11.5px;font-weight:800;color:var(--vm);white-space:nowrap}
 .s26-grupo ol.sem li{font-weight:600}
+.s26-grupo li.sem{font-weight:600}
